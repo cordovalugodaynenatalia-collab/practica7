@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>PRACTICA 7</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    margin: 20px;
+}
+
+section{
+    border: 1px solid black;
+    padding: 15px;
+    margin-bottom: 20px;
+}
+
+input, textarea, select, button{
+    margin: 5px;
+    padding: 5px;
+}
+
+.alta{
+    color: red;
+}
+
+.media{
+    color: orange;
+}
+
+.baja{
+    color: green;
+}
+
+</style>
+
+</head>
+<body>
+
+<!-- EJERCICIO 1 -->
+<section>
+
+<h2>1. Promedio y Nota Más Alta</h2>
+
+<input type="text" id="calificacionesInput"
+placeholder="7.5, 8.9, 6.0, 9.5">
+
+<button id="btnCalcular">
+Calcular
+</button>
+
+<div id="resultado1"></div>
+
+</section>
+
+<!-- EJERCICIO 2 -->
+<section>
+
+<h2>2. Generar Clave de Acceso</h2>
+
+<input type="text" id="user"
+placeholder="Usuario">
+
+<input type="text" id="tempKey"
+placeholder="Clave temporal">
+
+<button id="btnGenerarClave">
+Generar
+</button>
+
+<p id="resultado2"></p>
+
+</section>
+
+<!-- EJERCICIO 3 -->
+<section>
+
+<h2>3. Validación</h2>
+
+<input type="text" id="campoA"
+placeholder="Campo A">
+
+<input type="text" id="campoB"
+placeholder="Campo B">
+
+<button id="btnValidar">
+Validar
+</button>
+
+<div id="resultado3"></div>
+
+</section>
+
+<!-- EJERCICIO 4 -->
+<section>
+
+<h2>4. Notificaciones</h2>
+
+<input type="text" id="mensaje"
+placeholder="Mensaje">
+
+<select id="prioridad">
+    <option value="alta">Alta</option>
+    <option value="media">Media</option>
+    <option value="baja">Baja</option>
+</select>
+
+<button id="btnAgregar">
+Agregar
+</button>
+
+<ul id="listaNotificaciones"></ul>
+
+</section>
+
+<!-- EJERCICIO 5 -->
+<section>
+
+<h2>5. Resumen de Texto</h2>
+
+<textarea id="contenidoTextarea"
+rows="5"
+cols="50"></textarea>
+
+<br>
+
+<input type="number"
+id="limiteInput"
+placeholder="Límite">
+
+<button id="btnResumen">
+Generar Resumen
+</button>
+
+<div id="resultado5"></div>
+
+</section>
+
+<!-- EJERCICIO 6 -->
+<section>
+
+<h2>6. Registro de Correos</h2>
+
+<input type="text"
+id="nombreInput"
+placeholder="Nombre">
+
+<input type="email"
+id="emailInput"
+placeholder="Correo">
+
+<button id="btnRegistrar">
+Registrar
+</button>
+
+<p id="mensajeCorreo"></p>
+
+<ul id="listaCorreos"></ul>
+
+</section>
+
+<!-- EJERCICIO 7 -->
+<section>
+
+<h2>7. Generar HTML con Clases</h2>
+
+<input type="text"
+id="elementId"
+placeholder="ID">
+
+<input type="text"
+id="tags"
+placeholder="Tags separados por comas">
+
+<button id="btnGenerarHtml">
+Generar
+</button>
+
+<div id="resultado7"></div>
+
+</section>
+
+<script>
+
+// EJERCICIO 1
+
+const calificacionesInput =
+document.getElementById("calificacionesInput");
+
+const btnCalcular =
+document.getElementById("btnCalcular");
+
+const resultado1 =
+document.getElementById("resultado1");
+
+const calcular = () => {
+
+    let notas =
+    calificacionesInput.value.split(",");
+
+    notas =
+    notas.map(n => parseFloat(n));
+
+    let suma = 0;
+
+    notas.forEach(nota => {
+        suma += nota;
+    });
+
+    let promedio =
+    suma / notas.length;
+
+    let mayor =
+    Math.max(...notas);
+
+    resultado1.innerHTML = `
+        <p>Promedio: ${promedio.toFixed(2)}</p>
+        <p>Nota más alta: ${mayor}</p>
+    `;
+};
+
+btnCalcular.addEventListener("click", calcular);
+
+// EJERCICIO 2
+
+const user =
+document.getElementById("user");
+
+const tempKey =
+document.getElementById("tempKey");
+
+const btnGenerarClave =
+document.getElementById("btnGenerarClave");
+
+const resultado2 =
+document.getElementById("resultado2");
+
+const generarClave = () => {
+
+    let usuario =
+    user.value.toUpperCase();
+
+    let claveInvertida =
+    tempKey.value.split("")
+    .reverse()
+    .join("");
+
+    let claveFinal =
+    usuario + "_" + claveInvertida;
+
+    resultado2.textContent =
+    "Clave: " + claveFinal;
+};
+
+btnGenerarClave.addEventListener(
+"click",
+generarClave
+);
+
+// EJERCICIO 3
+
+const campoA =
+document.getElementById("campoA");
+
+const campoB =
+document.getElementById("campoB");
+
+const btnValidar =
+document.getElementById("btnValidar");
+
+const resultado3 =
+document.getElementById("resultado3");
+
+const validar = () => {
+
+    if(campoA.value === ""){
+
+        resultado3.innerHTML =
+        "<p>Campo A vacío</p>";
+
+        return;
+    }
+
+    if(campoB.value.length < 8){
+
+        resultado3.innerHTML =
+        "<p>Campo B debe tener mínimo 8 caracteres</p>";
+
+        return;
+    }
+
+    resultado3.innerHTML =
+    "<p>Validación correcta</p>";
+};
+
+btnValidar.addEventListener(
+"click",
+validar
+);
+
+// EJERCICIO 4
+
+const mensaje =
+document.getElementById("mensaje");
+
+const prioridad =
+document.getElementById("prioridad");
+
+const btnAgregar =
+document.getElementById("btnAgregar");
+
+const listaNotificaciones =
+document.getElementById("listaNotificaciones");
+
+let notificaciones = [];
+
+const agregarNotificacion = () => {
+
+    let objeto = {
+        texto: mensaje.value,
+        prioridad: prioridad.value
+    };
+
+    notificaciones.push(objeto);
+
+    listaNotificaciones.innerHTML = "";
+
+    notificaciones.forEach(n => {
+
+        listaNotificaciones.innerHTML += `
+            <li class="${n.prioridad}">
+                ${n.texto} - ${n.prioridad}
+            </li>
+        `;
+    });
+};
+
+btnAgregar.addEventListener(
+"click",
+agregarNotificacion
+);
+
+// EJERCICIO 5
+
+const contenidoTextarea =
+document.getElementById("contenidoTextarea");
+
+const limiteInput =
+document.getElementById("limiteInput");
+
+const btnResumen =
+document.getElementById("btnResumen");
+
+const resultado5 =
+document.getElementById("resultado5");
+
+const resumir = () => {
+
+    let palabras =
+    contenidoTextarea.value.split(" ");
+
+    let total =
+    palabras.length;
+
+    let resumen =
+    palabras.slice(0, limiteInput.value)
+    .join(" ");
+
+    resultado5.innerHTML = `
+        <p>Total palabras: ${total}</p>
+        <p>Resumen: ${resumen}</p>
+    `;
+};
+
+btnResumen.addEventListener(
+"click",
+resumir
+);
+
+// EJERCICIO 6
+
+const nombreInput =
+document.getElementById("nombreInput");
+
+const emailInput =
+document.getElementById("emailInput");
+
+const btnRegistrar =
+document.getElementById("btnRegistrar");
+
+const mensajeCorreo =
+document.getElementById("mensajeCorreo");
+
+const listaCorreos =
+document.getElementById("listaCorreos");
+
+let suscriptores = [
+    {email:"admin@dev.com"}
+];
+
+const registrar = () => {
+
+    let existe =
+    suscriptores.some(s =>
+        s.email === emailInput.value
+    );
+
+    if(existe){
+
+        mensajeCorreo.textContent =
+        "El correo ya existe";
+
+        return;
+    }
+
+    suscriptores.push({
+        nombre: nombreInput.value,
+        email: emailInput.value
+    });
+
+    mensajeCorreo.textContent =
+    "Correo registrado";
+
+    listaCorreos.innerHTML = "";
+
+    suscriptores.forEach(s => {
+
+        listaCorreos.innerHTML += `
+            <li>${s.email}</li>
+        `;
+    });
+};
+
+btnRegistrar.addEventListener(
+"click",
+registrar
+);
+
+// EJERCICIO 7
+
+const elementId =
+document.getElementById("elementId");
+
+const tags =
+document.getElementById("tags");
+
+const btnGenerarHtml =
+document.getElementById("btnGenerarHtml");
+
+const resultado7 =
+document.getElementById("resultado7");
+
+const generarHtml = () => {
+
+    let clases =
+    tags.value.split(",");
+
+    clases =
+    clases.map(c => c.trim());
+
+    let claseTexto =
+    clases.join(" ");
+
+    resultado7.innerHTML = `
+        <p>
+        &lt;div id="${elementId.value}"
+        class="${claseTexto}"&gt;
+        ...
+        &lt;/div&gt;
+        </p>
+
+        <p>
+        Clases generadas:
+        ${claseTexto}
+        </p>
+    `;
+};
+
+btnGenerarHtml.addEventListener(
+"click",
+generarHtml
+);
+
+</script>
+
+</body>
+</html>
